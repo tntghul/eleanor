@@ -1,0 +1,142 @@
+.eleanor-services-dropdown {
+  min-width: 260px;
+  background-color: #ffffff;
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 28px rgba(24, 38, 67, 0.14);
+  padding: 0.4rem 0;
+  overflow: visible !important;
+  z-index: 1055;
+}
+
+.eleanor-services-dropdown .dropdown-item {
+  color: #182643;
+  font-size: 0.88rem;
+  padding: 0.6rem 1rem;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.eleanor-services-dropdown .dropdown-item:hover,
+.eleanor-services-dropdown .dropdown-item:focus,
+.eleanor-services-dropdown .dropdown-item.is-active {
+  background-color: #f6ede6;
+  color: #a83735;
+}
+
+.eleanor-has-submenu {
+  position: relative;
+}
+
+.eleanor-submenu-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background-color 0.15s ease;
+}
+
+.eleanor-has-submenu:hover > .eleanor-submenu-row,
+.eleanor-has-submenu.is-open > .eleanor-submenu-row {
+  background-color: #f6ede6;
+}
+
+.eleanor-has-submenu:hover > .eleanor-submenu-row > .dropdown-item,
+.eleanor-has-submenu.is-open > .eleanor-submenu-row > .dropdown-item {
+  color: #a83735;
+}
+
+.eleanor-submenu-row > .dropdown-item {
+  flex: 1;
+  background-color: transparent !important;
+}
+
+.eleanor-submenu-toggle {
+  background: transparent;
+  border: 0;
+  padding: 0.5rem 0.85rem 0.5rem 0.25rem;
+  color: #182643;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s ease, transform 0.18s ease;
+}
+
+.eleanor-has-submenu:hover > .eleanor-submenu-row > .eleanor-submenu-toggle,
+.eleanor-has-submenu.is-open > .eleanor-submenu-row > .eleanor-submenu-toggle {
+  color: #a83735;
+}
+
+.eleanor-submenu {
+  list-style: none;
+  margin: 0;
+  padding: 0.35rem 0;
+  background-color: #faf5f1;
+  border-top: 1px solid #efe6de;
+  border-bottom: 1px solid #efe6de;
+  display: none;
+}
+
+.eleanor-has-submenu.is-open > .eleanor-submenu {
+  display: block;
+}
+
+.eleanor-submenu .dropdown-item {
+  font-size: 0.84rem;
+  padding: 0.48rem 1rem 0.48rem 1.45rem;
+  white-space: normal;
+}
+
+/* Desktop side flyout submenu — works via BOTH pure CSS :hover and React state */
+@media (min-width: 992px) {
+  .eleanor-dropdown-wrapper:not(.is-suppressed):hover > .eleanor-services-dropdown {
+    display: block !important;
+  }
+
+  .eleanor-services-dropdown {
+    position: absolute !important;
+    top: calc(100% + 6px) !important;
+    left: 0 !important;
+    margin-top: 0 !important;
+  }
+
+  /* Invisible hover bridge between "Our Services" button and dropdown menu */
+  .eleanor-dropdown-wrapper::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 12px;
+  }
+
+  .eleanor-submenu {
+    position: absolute;
+    top: -0.4rem;
+    left: 100%;
+    min-width: 295px;
+    background-color: #ffffff;
+    border: 1px solid #efe6de;
+    border-left: 2px solid #a83735;
+    border-radius: 0.5rem;
+    box-shadow: 0 14px 34px rgba(24, 38, 67, 0.16);
+    padding: 0.4rem 0;
+    z-index: 1065;
+  }
+
+  .eleanor-submenu .dropdown-item {
+    padding: 0.5rem 1.15rem;
+    white-space: nowrap;
+  }
+
+  .eleanor-has-submenu:hover > .eleanor-submenu {
+    display: block !important;
+  }
+
+  .eleanor-submenu-toggle {
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .eleanor-has-submenu.is-open > .eleanor-submenu-row > .eleanor-submenu-toggle svg {
+    transform: rotate(90deg);
+  }
+}

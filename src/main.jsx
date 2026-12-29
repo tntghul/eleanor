@@ -11,6 +11,7 @@ import ResidentialInteriors from './Pages/ResidentialInteriors.jsx'
 import ModularKitchens from './Pages/ModularKitchens.jsx'
 import CommercialSpaces from './Pages/CommercialSpaces.jsx'
 import Design3D from './Pages/Design3D.jsx'
+import ServiceDetailPage from './Pages/ServiceDetailPage.jsx'
 
 
 createRoot(document.getElementById('root')).render(
@@ -27,6 +28,7 @@ createRoot(document.getElementById('root')).render(
           <Route path="services/modular-kitchens" element={<ModularKitchens />} />
           <Route path="services/commercial" element={<CommercialSpaces />} />
           <Route path="services/3d-design" element={<Design3D />} />
+          <Route path="services/:category/:slug" element={<ServiceDetailPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

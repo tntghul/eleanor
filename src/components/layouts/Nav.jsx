@@ -1,24 +1,38 @@
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import 'bootstrap/dist/css/bootstrap.min.css'
+import './Nav.css'
+import { residentialSubServices, commercialSubServices } from '../../data/servicesData.js'
 
 const Nav = () => {
   const [menuOpen, setMenuOpen] = useState(false)
   const [servicesOpen, setServicesOpen] = useState(false)
+  const [openSubmenu, setOpenSubmenu] = useState(null)
+  const [suppressHover, setSuppressHover] = useState(false)
   const { pathname } = useLocation()
   const isHome = pathname === '/'
   const isServices = pathname.startsWith('/services')
+  const isResidentialActive = pathname.startsWith('/services/residential')
+  const isCommercialActive = pathname.startsWith('/services/commercial')
   const isDesigns = pathname === '/designs'
   const isAbout = pathname === '/about'
   const isContact = pathname === '/contact'
 
+  const closeAllMenus = () => {
+    setServicesOpen(false)
+    setOpenSubmenu(null)
+    setMenuOpen(false)
+    setSuppressHover(true)
+  }
+
   return (
     <nav
-      className="navbar navbar-expand-lg w-100 px-3 px-lg-5 py-2 py-lg-3"
+      className="navbar navbar-expand-lg position-relative w-100 px-3 px-lg-5 py-2 py-lg-3"
       style={{
         backgroundColor: '#f6f2ee',
         fontFamily: "'Montserrat', system-ui, -apple-system, sans-serif",
         boxShadow: '0 2px 10px rgba(0, 0, 0, 0.04)',
+        zIndex: 1050,
       }}
     >
       <div className="container-fluid px-0">
@@ -116,12 +130,29 @@ const Nav = () => {
             </li>
 
             {/* Dropdown: Our Services */}
-            <li className="nav-item dropdown position-relative">
+            <li
+              className={`nav-item dropdown position-relative eleanor-dropdown-wrapper ${suppressHover ? 'is-suppressed' : ''}`}
+              onMouseEnter={() => {
+                setSuppressHover(false)
+                setServicesOpen(true)
+              }}
+              onMouseLeave={() => {
+                setSuppressHover(false)
+                setServicesOpen(false)
+                setOpenSubmenu(null)
+              }}
+            >
               <button
                 type="button"
                 className="nav-link bg-transparent text-decoration-none px-0 pb-1 d-inline-flex align-items-center gap-1 border-0 shadow-none"
                 aria-expanded={servicesOpen}
-                onClick={() => setServicesOpen(!servicesOpen)}
+                onClick={() => {
+                  setSuppressHover(false)
+                  setServicesOpen((prev) => {
+                    if (prev) setOpenSubmenu(null)
+                    return !prev
+                  })
+                }}
                 style={{
                   color: isServices ? '#a83735' : '#222831',
                   fontSize: '0.92rem',
@@ -142,77 +173,139 @@ const Nav = () => {
               </button>
 
               <ul
-                className={`dropdown-menu border-0 shadow-sm mt-2 ${servicesOpen ? 'show' : ''}`}
-                style={{
-                  backgroundColor: '#ffffff',
-                  borderRadius: '0.5rem',
-                  minWidth: '210px',
-                  '--bs-dropdown-link-hover-bg': '#f6ede6',
-                  '--bs-dropdown-link-hover-color': '#182643',
-                  '--bs-dropdown-link-active-bg': '#f6ede6',
-                  '--bs-dropdown-link-active-color': '#a83735',
-                }}
+                className={`dropdown-menu border-0 eleanor-services-dropdown ${servicesOpen ? 'show' : ''}`}
               >
-                <li>
-                  <Link
-                    to="/services/residential"
-                    className="dropdown-item py-2"
-                    onClick={() => {
-                      setServicesOpen(false)
-                      setMenuOpen(false)
-                    }}
-                    style={{
-                      color: pathname === '/services/residential' ? '#a83735' : '#182643',
-                      fontSize: '0.88rem',
-                    }}
-                  >
-                    Residential Interiors
-                  </Link>
+                {/* 1. Residential Interiors + Flyout Submenu */}
+                <li
+                  className={`eleanor-has-submenu ${openSubmenu === 'residential' ? 'is-open' : ''}`}
+                  onMouseEnter={() => setOpenSubmenu('residential')}
+                  onMouseLeave={() => setOpenSubmenu(null)}
+                >
+                  <div className="eleanor-submenu-row">
+                    <Link
+                      to="/services/residential"
+                      className={`dropdown-item ${isResidentialActive ? 'is-active' : ''}`}
+                      onClick={closeAllMenus}
+                      style={{
+                        color: isResidentialActive ? '#a83735' : undefined,
+                      }}
+                    >
+                      Residential Interiors
+                    </Link>
+                    <button
+                      type="button"
+                      className="eleanor-submenu-toggle"
+                      aria-label="Toggle Residential Interiors submenu"
+                      aria-expanded={openSubmenu === 'residential'}
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        setOpenSubmenu((prev) => (prev === 'residential' ? null : 'residential'))
+                      }}
+                    >
+                      <svg viewBox="0 0 16 16" width="12" height="12" fill="none" aria-hidden="true">
+                        <path
+                          d="M6 3.5l4.5 4.5L6 12.5"
+                          stroke="currentColor"
+                          strokeWidth="1.6"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                  <ul className="eleanor-submenu">
+                    {residentialSubServices.map((item) => {
+                      const itemPath = `/services/residential/${item.slug}`
+                      const isItemActive = pathname === itemPath
+                      return (
+                        <li key={item.slug}>
+                          <Link
+                            to={itemPath}
+                            className={`dropdown-item ${isItemActive ? 'is-active' : ''}`}
+                            onClick={closeAllMenus}
+                          >
+                            {item.label}
+                          </Link>
+                        </li>
+                      )
+                    })}
+                  </ul>
                 </li>
+
+                {/* 2. Commercial Spaces + Flyout Submenu */}
+                <li
+                  className={`eleanor-has-submenu ${openSubmenu === 'commercial' ? 'is-open' : ''}`}
+                  onMouseEnter={() => setOpenSubmenu('commercial')}
+                  onMouseLeave={() => setOpenSubmenu(null)}
+                >
+                  <div className="eleanor-submenu-row">
+                    <Link
+                      to="/services/commercial"
+                      className={`dropdown-item ${isCommercialActive ? 'is-active' : ''}`}
+                      onClick={closeAllMenus}
+                      style={{
+                        color: isCommercialActive ? '#a83735' : undefined,
+                      }}
+                    >
+                      Commercial Spaces
+                    </Link>
+                    <button
+                      type="button"
+                      className="eleanor-submenu-toggle"
+                      aria-label="Toggle Commercial Spaces submenu"
+                      aria-expanded={openSubmenu === 'commercial'}
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        setOpenSubmenu((prev) => (prev === 'commercial' ? null : 'commercial'))
+                      }}
+                    >
+                      <svg viewBox="0 0 16 16" width="12" height="12" fill="none" aria-hidden="true">
+                        <path
+                          d="M6 3.5l4.5 4.5L6 12.5"
+                          stroke="currentColor"
+                          strokeWidth="1.6"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                  <ul className="eleanor-submenu">
+                    {commercialSubServices.map((item) => {
+                      const itemPath = `/services/commercial/${item.slug}`
+                      const isItemActive = pathname === itemPath
+                      return (
+                        <li key={item.slug}>
+                          <Link
+                            to={itemPath}
+                            className={`dropdown-item ${isItemActive ? 'is-active' : ''}`}
+                            onClick={closeAllMenus}
+                          >
+                            {item.label}
+                          </Link>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </li>
+
+                {/* 3. Upholstery & Soft furnishings */}
                 <li>
                   <Link
                     to="/services/modular-kitchens"
-                    className="dropdown-item py-2"
-                    onClick={() => {
-                      setServicesOpen(false)
-                      setMenuOpen(false)
-                    }}
-                    style={{
-                      color: pathname === '/services/modular-kitchens' ? '#a83735' : '#182643',
-                      fontSize: '0.88rem',
-                    }}
+                    className={`dropdown-item ${pathname === '/services/modular-kitchens' ? 'is-active' : ''}`}
+                    onClick={closeAllMenus}
                   >
-                    Modular Kitchens
+                    Upholstery &amp; Soft furnishings
                   </Link>
                 </li>
-                <li>
-                  <Link
-                    to="/services/commercial"
-                    className="dropdown-item py-2"
-                    onClick={() => {
-                      setServicesOpen(false)
-                      setMenuOpen(false)
-                    }}
-                    style={{
-                      color: pathname === '/services/commercial' ? '#a83735' : '#182643',
-                      fontSize: '0.88rem',
-                    }}
-                  >
-                    Commercial Spaces
-                  </Link>
-                </li>
+
+                {/* 4. 3D Design & Visualization */}
                 <li>
                   <Link
                     to="/services/3d-design"
-                    className="dropdown-item py-2"
-                    onClick={() => {
-                      setServicesOpen(false)
-                      setMenuOpen(false)
-                    }}
-                    style={{
-                      color: pathname === '/services/3d-design' ? '#a83735' : '#182643',
-                      fontSize: '0.88rem',
-                    }}
+                    className={`dropdown-item ${pathname === '/services/3d-design' ? 'is-active' : ''}`}
+                    onClick={closeAllMenus}
                   >
                     3D Design &amp; Visualization
                   </Link>
