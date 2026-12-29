@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom'
 import 'bootstrap/dist/css/bootstrap.min.css'
 import ServiceCard from '../components/ServiceCard.jsx'
-import portfolioKitchen from '../assets/portfolio-kitchen.jpg'
-import kitchensImg from '../assets/service-kitchens.jpg'
-import stoneImg from '../assets/service-stone-tilings.jpg'
-import wardrobesImg from '../assets/service-wardrobes.jpg'
+import cushionsImg from '../assets/service-cushions.jpg'
+import portfolioBedroom from '../assets/portfolio-bedroom.jpg'
+import portfolioLiving from '../assets/portfolio-living.jpg'
+import heroLivingRoom from '../assets/hero-living-room.jpg'
+import wallsImg from '../assets/service-walls-paints.jpg'
 
 const ModularKitchens = () => {
   return (
@@ -20,8 +21,8 @@ const ModularKitchens = () => {
         style={{ minHeight: 'clamp(260px, 38vh, 360px)' }}
       >
         <img
-          src={portfolioKitchen}
-          alt="Luxury modular kitchen by Eleanor Interio"
+          src={cushionsImg}
+          alt="Upholstery and soft furnishings by Eleanor Interio"
           className="position-absolute top-0 start-0 w-100 h-100"
           style={{
             objectFit: 'cover',
@@ -56,13 +57,13 @@ const ModularKitchens = () => {
                 style={{
                   fontFamily: "'Cormorant Garamond', 'Playfair Display', Georgia, serif",
                   fontWeight: 600,
-                  fontSize: 'clamp(2.2rem, 4.2vw, 3.5rem)',
+                  fontSize: 'clamp(2.1rem, 4vw, 3.4rem)',
                   lineHeight: 1.08,
                   color: '#182643',
                   letterSpacing: '-0.02em',
                 }}
               >
-                Modular Kitchens
+                Upholstery &amp; Soft Furnishings
               </h1>
               <span
                 className="d-none d-sm-block flex-grow-1"
@@ -85,7 +86,9 @@ const ModularKitchens = () => {
               <span className="mx-2" style={{ color: '#a83735' }}>
                 &bull;
               </span>
-              <span style={{ color: '#a83735', fontWeight: 500 }}>Modular Kitchens</span>
+              <span style={{ color: '#a83735', fontWeight: 500 }}>
+                Upholstery &amp; Soft Furnishings
+              </span>
             </p>
             <p
               className="mb-0 fst-italic mx-auto"
@@ -93,10 +96,10 @@ const ModularKitchens = () => {
                 fontFamily: "'Playfair Display', 'Cormorant Garamond', Georgia, serif",
                 fontSize: 'clamp(1rem, 1.4vw, 1.2rem)',
                 color: '#1d2b44',
-                maxWidth: '560px',
+                maxWidth: '600px',
               }}
             >
-              Beautiful kitchens crafted for smart workflows, effortless storage, and better living.
+              Layered fabrics, bespoke upholstery, curtains, cushions, and rugs that bring warmth and comfort.
             </p>
           </div>
         </div>
@@ -108,8 +111,8 @@ const ModularKitchens = () => {
         <div className="row align-items-center g-4 g-lg-5 mb-5">
           <div className="col-12 col-lg-6 order-lg-2">
             <img
-              src={kitchensImg}
-              alt="Modern oak and marble L-shaped modular kitchen"
+              src={portfolioBedroom}
+              alt="Custom upholstered bedroom headboard and layered soft furnishings"
               className="w-100 rounded-3"
               style={{
                 aspectRatio: '4 / 3',
@@ -124,7 +127,7 @@ const ModularKitchens = () => {
               className="text-uppercase fw-medium mb-2"
               style={{ fontSize: '0.76rem', letterSpacing: '0.16em', color: '#a83735' }}
             >
-              Smart Culinary Spaces
+              Textures, Comfort &amp; Tailoring
             </p>
             <h2
               className="mb-2"
@@ -136,33 +139,33 @@ const ModularKitchens = () => {
                 lineHeight: 1.15,
               }}
             >
-              Engineered for Beauty &amp; Everyday Efficiency
+              The Finishing Touches That Make a Space Feel Complete
             </h2>
             <div
               className="mb-3"
               style={{ width: '58px', height: '3px', backgroundColor: '#a83735' }}
             />
             <p className="mb-3" style={{ color: '#474548', fontSize: '0.95rem', lineHeight: 1.65 }}>
-              Our bespoke modular kitchens pair moisture-resistant materials, soft-close European
-              hardware, and refined finishes like matte oak, sage lacquer, and natural marble
-              countertops — tailored precisely around how you cook and gather.
+              From custom-upholstered sofas and padded headboards to flowing floor-to-ceiling
+              curtains, Roman blinds, cushions, and handwoven rugs, Eleanor Interio curates and
+              tailors rich fabrics that add softness, acoustic calm, and timeless character.
             </p>
             <div className="row g-2 mb-4" style={{ fontSize: '0.9rem', color: '#1e1b18' }}>
               <div className="col-12 col-sm-6 d-flex align-items-center gap-2">
                 <span style={{ color: '#a83735', fontWeight: 700 }}>&bull;</span>
-                <span>L-Shape, U-Shape &amp; Island</span>
+                <span>Sofa &amp; Chair Upholstery</span>
               </div>
               <div className="col-12 col-sm-6 d-flex align-items-center gap-2">
                 <span style={{ color: '#a83735', fontWeight: 700 }}>&bull;</span>
-                <span>Soft-Close Hinges &amp; Drawers</span>
+                <span>Custom Curtains &amp; Blinds</span>
               </div>
               <div className="col-12 col-sm-6 d-flex align-items-center gap-2">
                 <span style={{ color: '#a83735', fontWeight: 700 }}>&bull;</span>
-                <span>Quartz, Granite &amp; Marble Tops</span>
+                <span>Cushions, Pillows &amp; Throws</span>
               </div>
               <div className="col-12 col-sm-6 d-flex align-items-center gap-2">
                 <span style={{ color: '#a83735', fontWeight: 700 }}>&bull;</span>
-                <span>Built-in Appliance Integration</span>
+                <span>Rugs, Carpets &amp; Bedding</span>
               </div>
             </div>
             <Link
@@ -176,7 +179,7 @@ const ModularKitchens = () => {
                 boxShadow: '0 6px 16px rgba(168, 55, 53, 0.25)',
               }}
             >
-              <span>Get a Kitchen Quote</span>
+              <span>Explore Fabrics With Us</span>
               <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
                 <path
                   d="M4 10h12m0 0-4.5-4.5M16 10l-4.5 4.5"
@@ -190,7 +193,7 @@ const ModularKitchens = () => {
           </div>
         </div>
 
-        {/* Kitchen Styles & Finishes Grid */}
+        {/* Soft Furnishings Offerings Grid */}
         <div className="text-center mb-4">
           <h2
             className="mb-1"
@@ -201,43 +204,43 @@ const ModularKitchens = () => {
               color: '#182643',
             }}
           >
-            Signature Kitchen Layouts &amp; Finishes
+            What We Tailor &amp; Curate
           </h2>
           <p className="mb-0" style={{ color: '#474548', fontSize: '0.92rem' }}>
-            Designed to maximize storage, light, and countertop space
+            Rich weaves, harmonious colors, and made-to-measure craftsmanship
           </p>
         </div>
 
         <div className="row g-4 mb-5">
           <div className="col-12 col-sm-6 col-lg-3">
             <ServiceCard
-              img={portfolioKitchen}
-              title="Island Kitchens"
-              subtitle="Social centerpiece with brass lighting"
+              img={cushionsImg}
+              title="Cushions & Throws"
+              subtitle="Layered textures, trims & accent tones"
               titleSize="0.96rem"
             />
           </div>
           <div className="col-12 col-sm-6 col-lg-3">
             <ServiceCard
-              img={kitchensImg}
-              title="L-Shaped Layouts"
-              subtitle="Open-plan efficiency with oak warmth"
+              img={heroLivingRoom}
+              title="Curtains & Roman Blinds"
+              subtitle="Sheers, blackout drapes & custom rods"
               titleSize="0.96rem"
             />
           </div>
           <div className="col-12 col-sm-6 col-lg-3">
             <ServiceCard
-              img={stoneImg}
-              title="Premium Countertops"
-              subtitle="Durable marble, quartz & stone slabs"
+              img={portfolioLiving}
+              title="Custom Upholstery"
+              subtitle="Sofas, dining chairs & plush headboards"
               titleSize="0.96rem"
             />
           </div>
           <div className="col-12 col-sm-6 col-lg-3">
             <ServiceCard
-              img={wardrobesImg}
-              title="Tall Pantry Units"
-              subtitle="Organized pull-outs & fluted finishes"
+              img={wallsImg}
+              title="Rugs & Wallcoverings"
+              subtitle="Handwoven anchors & soft wall textures"
               titleSize="0.96rem"
             />
           </div>
@@ -254,15 +257,15 @@ const ModularKitchens = () => {
                 className="mb-1 fw-semibold"
                 style={{
                   fontFamily: "'Cormorant Garamond', 'Playfair Display', Georgia, serif",
-                  fontSize: 'clamp(1.8rem, 2.5vw, 2.3rem)',
+                  fontSize: 'clamp(1.6rem, 2.3vw, 2.1rem)',
                   color: '#182643',
-                  lineHeight: 1,
+                  lineHeight: 1.1,
                 }}
               >
-                10 Yr
+                500+
               </p>
               <p className="mb-0" style={{ fontSize: '0.84rem', color: '#474548' }}>
-                Cabinetry Warranty
+                Curated Fabric Swatches
               </p>
             </div>
             <div className="col-6 col-md-3 position-relative">
@@ -275,15 +278,15 @@ const ModularKitchens = () => {
                 className="mb-1 fw-semibold"
                 style={{
                   fontFamily: "'Cormorant Garamond', 'Playfair Display', Georgia, serif",
-                  fontSize: 'clamp(1.8rem, 2.5vw, 2.3rem)',
+                  fontSize: 'clamp(1.6rem, 2.3vw, 2.1rem)',
                   color: '#182643',
-                  lineHeight: 1,
+                  lineHeight: 1.1,
                 }}
               >
-                45 Days
+                Bespoke
               </p>
               <p className="mb-0" style={{ fontSize: '0.84rem', color: '#474548' }}>
-                Precision Installation
+                Made-to-Measure Stitching
               </p>
             </div>
             <div className="col-6 col-md-3 position-relative">
@@ -296,15 +299,15 @@ const ModularKitchens = () => {
                 className="mb-1 fw-semibold"
                 style={{
                   fontFamily: "'Cormorant Garamond', 'Playfair Display', Georgia, serif",
-                  fontSize: 'clamp(1.8rem, 2.5vw, 2.3rem)',
+                  fontSize: 'clamp(1.6rem, 2.3vw, 2.1rem)',
                   color: '#182643',
-                  lineHeight: 1,
+                  lineHeight: 1.1,
                 }}
               >
-                BWP
+                Durable
               </p>
               <p className="mb-0" style={{ fontSize: '0.84rem', color: '#474548' }}>
-                Moisture-Resistant Core
+                Stain-Resistant Options
               </p>
             </div>
             <div className="col-6 col-md-3 position-relative">
@@ -317,15 +320,15 @@ const ModularKitchens = () => {
                 className="mb-1 fw-semibold"
                 style={{
                   fontFamily: "'Cormorant Garamond', 'Playfair Display', Georgia, serif",
-                  fontSize: 'clamp(1.8rem, 2.5vw, 2.3rem)',
+                  fontSize: 'clamp(1.6rem, 2.3vw, 2.1rem)',
                   color: '#182643',
-                  lineHeight: 1,
+                  lineHeight: 1.1,
                 }}
               >
-                3D
+                On-Site
               </p>
               <p className="mb-0" style={{ fontSize: '0.84rem', color: '#474548' }}>
-                Pre-Build Layout Preview
+                Installation &amp; Styling
               </p>
             </div>
           </div>
@@ -349,7 +352,7 @@ const ModularKitchens = () => {
                   fontSize: 'clamp(1.9rem, 2.8vw, 2.4rem)',
                 }}
               >
-                Plan your dream modular kitchen today
+                Dress your space with timeless fabrics
               </h2>
               <p
                 className="mb-0 fst-italic"
@@ -359,7 +362,7 @@ const ModularKitchens = () => {
                   color: '#e3e6ed',
                 }}
               >
-                Bring your kitchen dimensions and let our designers create a custom layout.
+                Book a session to explore curated upholstery, drapery, and rug samples in person.
               </p>
             </div>
             <div className="col-12 col-lg-4 d-flex justify-content-center justify-content-lg-end">
@@ -373,7 +376,7 @@ const ModularKitchens = () => {
                   paddingBottom: '0.78rem',
                 }}
               >
-                <span>Book a Kitchen Visit</span>
+                <span>Book a Fabric Session</span>
                 <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
                   <path
                     d="M4 10h12m0 0-4.5-4.5M16 10l-4.5 4.5"
