@@ -36,7 +36,7 @@ const HeroSection = () => {
       />
 
       {/* Hero Text Overlay */}
-      <div
+      {/* <div
         className="container-fluid position-relative px-4 px-lg-5 py-5"
         style={{ zIndex: 2 }}
       >
@@ -116,7 +116,7 @@ const HeroSection = () => {
             </a>
           </div>
         </div>
-      </div>
+      </div> */}
     </section>
   )
 }
